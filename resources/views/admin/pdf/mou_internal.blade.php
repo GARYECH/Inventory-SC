@@ -1574,7 +1574,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                         $partyTwoPhone
                     ) }}"
                 >
-                    {{ $partyTwoPhone ?: '-' }}
+                    {{ \App\Support\IndonesianPdfPhoneFormatter::format($partyTwoPhone ?: '-') }}
                 </span>
 
             </td>

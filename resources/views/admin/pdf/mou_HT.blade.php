@@ -1316,7 +1316,7 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
             <td class="party-value">
 
                 <span class="{{ $dynamicClass($partyTwoPhone) }}">
-                    {{ $partyTwoPhone ?: '-' }}
+                    {{ \App\Support\IndonesianPdfPhoneFormatter::format($partyTwoPhone ?: '-') }}
                 </span>
 
             </td>

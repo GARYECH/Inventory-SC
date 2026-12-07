@@ -595,7 +595,7 @@
                     </td>
 
                     <td>
-                        {{ $order->phone_number }}
+                        {{ \App\Support\IndonesianPdfPhoneFormatter::format($order->phone_number ?? '') }}
                     </td>
 
                 </tr>

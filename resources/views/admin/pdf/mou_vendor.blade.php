@@ -228,7 +228,7 @@
         <tr><td class="party-label">Jabatan</td><td class="party-colon">:</td><td class="party-value"><span class="{{ $dynamicClass($partyTwoPosition) }}">{{ $placeholderPosition }}</span></td></tr>
         <tr><td class="party-label">Instansi</td><td class="party-colon">:</td><td class="party-value"><span class="{{ $dynamicClass($partyTwoOrganization) }}">{{ $placeholderOrganization }}</span></td></tr>
         <tr><td class="party-label">Alamat</td><td class="party-colon">:</td><td class="party-value"><span class="{{ $dynamicClass($partyTwoAddress) }}">{{ $placeholderAddress }}</span></td></tr>
-        <tr><td class="party-label">No. Telpon</td><td class="party-colon">:</td><td class="party-value"><span class="{{ $dynamicClass($partyTwoPhone) }}">{{ $placeholderPhone }}</span></td></tr>
+        <tr><td class="party-label">No. Telpon</td><td class="party-colon">:</td><td class="party-value"><span class="{{ $dynamicClass($partyTwoPhone) }}">{{ \App\Support\IndonesianPdfPhoneFormatter::format($placeholderPhone) }}</span></td></tr>
     </table>
     <p class="party-description">Yang selanjutnya dalam Surat Perjanjian Kerjasama ini bertindak untuk dan atas nama <span class="{{ $dynamicClass($partyTwoOrganization) }}">{{ $placeholderOrganization }}</span> disebut sebagai <strong>PIHAK KEDUA.</strong></p>
     <p class="paragraph">Berdasarkan hal-hal tersebut di atas, <strong>PARA PIHAK</strong> sepakat untuk membuat, menandatangani, dan melaksanakan <em>Memorandum of Understanding</em> (MoU) tentang penyewaan barang untuk kegiatan <span class="{{ $dynamicClass($eventName) }}">{{ $placeholderEvent }}</span>, yang diatur dengan ketentuan sebagai berikut.</p>

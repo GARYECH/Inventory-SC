@@ -60,6 +60,7 @@ class MouEditorController extends Controller
             ->get();
         $isSignedEdit = $request->query('mode') === 'signed';
         $signedHtmlAvailable = false;
+        $signedTemplateRebased = false;
         $signedPdfSourcePath = '';
         $signedPdfSourceUrl = null;
         if ($isSignedEdit) {
@@ -72,8 +73,33 @@ class MouEditorController extends Controller
             if ($signedHtmlPath !== null) {
                 $signedHtml = Storage::disk('local')->get($signedHtmlPath);
                 if (is_string($signedHtml) && $signedHtml !== '') {
-                    $content = ['html' => $signedHtml];
-                    $signedHtmlAvailable = true;
+                    // Prefer the latest generated Blade template, then restore the
+                    // exact visual signature image from the original signed snapshot.
+                    $signatureDataUri = $this->secondPartySignatureDataUri($signedHtml);
+                    if ($signatureDataUri !== null) {
+                        try {
+                            $latestTemplateHtml = $this->renderCurrentTemplateWithOriginalSignature(
+                                $order,
+                                $document,
+                                $signatureDataUri
+                            );
+
+                            if (is_string($latestTemplateHtml) && $latestTemplateHtml !== '') {
+                                $content = ['html' => $latestTemplateHtml];
+                                $signedHtmlAvailable = true;
+                                $signedTemplateRebased = true;
+                            }
+                        } catch (\Throwable $exception) {
+                            report($exception);
+                            // Keep the signing-time snapshot usable if the current
+                            // template cannot be rendered or has no signature slot.
+                        }
+                    }
+
+                    if (!$signedHtmlAvailable) {
+                        $content = ['html' => $signedHtml];
+                        $signedHtmlAvailable = true;
+                    }
                 }
             }
         }
@@ -98,7 +124,7 @@ class MouEditorController extends Controller
         $savedHtmlBase64 = base64_encode($editorHtml);
 
         return view('admin.mou-editor.edit', compact(
-            'order', 'document', 'content', 'versions', 'latestVersion', 'sourceUrl', 'savedHtmlBase64', 'isSignedEdit', 'signedHtmlAvailable', 'signedHistory'
+            'order', 'document', 'content', 'versions', 'latestVersion', 'sourceUrl', 'savedHtmlBase64', 'isSignedEdit', 'signedHtmlAvailable', 'signedTemplateRebased', 'signedHistory'
         ));
     }
 
@@ -506,6 +532,65 @@ class MouEditorController extends Controller
         return $path !== '' && Storage::disk('local')->exists($path) ? $path : null;
     }
 
+    /**
+     * Render the latest active Blade template for this order and place the
+     * original PIHAK KEDUA signature image into its signature area.
+     * This creates an editable visual reissue draft; it does not alter the
+     * active signed PDF until reissueSigned() is explicitly submitted.
+     */
+    private function renderCurrentTemplateWithOriginalSignature(
+        Order $order,
+        object $document,
+        string $signatureDataUri
+    ): string {
+        $order->load([
+            'orderItems.item.category',
+            'orderItems.sizeBreakdowns',
+            'mouDocuments',
+        ]);
+
+        $view = match ((string) $document->mou_type) {
+            'ht' => 'admin.pdf.mou_HT',
+            'internal' => 'admin.pdf.mou_internal',
+            'vendor' => 'admin.pdf.mou_vendor',
+            'merch_baju' => 'admin.pdf.mou_merch_baju',
+            'merch_idcard' => 'admin.pdf.mou_merch_idcard',
+            default => abort(404, 'Template MoU tidak ditemukan.'),
+        };
+
+        $rentalDays = 1;
+        if ($order->start_date && $order->end_date) {
+            $start = \Carbon\Carbon::parse($order->start_date)->startOfDay();
+            $end = \Carbon\Carbon::parse($order->end_date)->startOfDay();
+
+            if (!$end->lessThan($start)) {
+                $rentalDays = max(1, $start->diffInDays($end) - 1);
+            }
+        }
+
+        $html = view($view, [
+            'order' => $order,
+            'mouDocument' => $document,
+            'rentalDays' => $rentalDays,
+        ])->render();
+
+        $html = $this->inlineMouEditorStorageImages($html);
+        $html = MouNumberSynchronizer::replaceNumberInHtml(
+            $html,
+            MouNumberSynchronizer::displayNumber($order)
+        );
+
+        abort_unless(
+            \App\Support\MouSignatureHtml::canInsertSecondPartySignature($html),
+            422,
+            'Template MoU terbaru tidak memiliki area tanda tangan PIHAK KEDUA. PDF signed lama tidak diubah.'
+        );
+
+        return \App\Support\MouSignatureHtml::insertSecondPartySignature(
+            $html,
+            $signatureDataUri
+        );
+    }
     private function secondPartySignatureDataUri(string $html): ?string
     {
         if (!preg_match('~<img\\b(?=[^>]*\\balt="Tanda tangan PIHAK KEDUA")[^>]*>~is', $html, $image)) {

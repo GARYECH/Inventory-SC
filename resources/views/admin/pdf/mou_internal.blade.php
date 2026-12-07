@@ -539,20 +539,7 @@
 
             color: #555555;
         }
-
-        .formula {
-            margin-top: 1mm;
-
-            text-align: right;
-
-            font-size: 7.5pt;
-
-            color: #555555;
-
-            line-height: 1.2;
-        }
-
-        .free-label {
+.free-label {
             text-align: center;
 
             color: #a00000;
@@ -1957,31 +1944,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
         </tr>
 
 
-        <tr>
-
-            <td class="schedule-label">
-                Durasi Rental
-            </td>
-
-            <td class="schedule-colon">
-                :
-            </td>
-
-            <td class="schedule-value">
-
-                <span
-                    class="{{ $dynamicClass(
-                        $rentalDays
-                    ) }}"
-                >
-
-                    {{ max(1, (int) ($rentalDays ?? 1)) }} hari
-
-                </span>
-
-            </td>
-
-        </tr>
+        
 
     </table>
 
@@ -2202,9 +2165,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                                 </table>
 
 
-                                <div class="price-note">
-                                    / hari
-                                </div>
+                                
 
                             @endif
 
@@ -2240,42 +2201,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                         <td class="col-subtotal">
 
 
-                            @if($isFree)
-
-                                <div
-                                    class="formula"
-                                    style="color:#a00000;"
-                                >
-
-                                    FREE (SC)
-
-                                </div>
-
-                            @else
-
-                                <div class="formula">
-
-                                    Rp
-                                    {{
-                                        number_format(
-                                            $unitPrice,
-                                            0,
-                                            ',',
-                                            '.'
-                                        )
-                                    }}
-
-                                    ×
-
-                                    {{ max(1, (int) ($rentalDays ?? 1)) }}
-
-                                    ×
-
-                                    {{ $quantity }}
-
-                                </div>
-
-                            @endif
+                            
 
 
                             <table class="money-table">
@@ -2398,7 +2324,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                     style="height:12mm;"
                 >
 
-                    <strong>Total Netto</strong>
+                    <strong>Total</strong>
 
                 </td>
 
@@ -3262,13 +3188,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
         </li>
 
 
-        <li>
-
-            Biaya sewa dihitung berdasarkan harga sewa per hari,
-            dikalikan dengan jumlah hari rental dan jumlah barang
-            yang disewa, sesuai dengan rincian pada tabel Pasal I.
-
-        </li>
+        
 
 
         <li>

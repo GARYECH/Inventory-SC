@@ -98,7 +98,7 @@
         .items-table td {
             border: 1px solid #000;
             padding: 6px 8px;
-            vertical-align: top;
+            vertical-align: middle !important;
         }
 
         .no-border-table td {
@@ -1151,52 +1151,8 @@
                     <!-- RENTAL DETAIL -->
                     <!-- ================================================= -->
 
-                    @if($isRental)
+                    
 
-                        <div
-                            style="
-                                margin-top:5px;
-                                padding-top:4px;
-                                border-top:1px dotted #999;
-                                font-size:10px;
-                                color:#555;
-                            "
-                        >
-
-                            <strong>
-                                Rental:
-                            </strong>
-
-                            {{
-                                $order->start_date
-                                    ? \Carbon\Carbon::parse(
-                                        $order->start_date
-                                    )->format('d/m/Y')
-                                    : '-'
-                            }}
-
-                            →
-
-                            {{
-                                $order->end_date
-                                    ? \Carbon\Carbon::parse(
-                                        $order->end_date
-                                    )->format('d/m/Y')
-                                    : '-'
-                            }}
-
-                            <br>
-
-                            <strong>
-                                Durasi:
-                            </strong>
-
-                           {{ max(1, (int) ($rentalDays ?? 1)) }}
-                            {{ ($rentalDays ?? 0) === 1 ? 'hari' : 'hari' }}
-
-                        </div>
-
-                    @endif
 
                 </td>
 
@@ -1237,24 +1193,8 @@
                         </div>
 
 
-                        @if($isRental)
+                        
 
-                            <div
-                                style="
-                                    margin-top:4px;
-                                    text-align:center;
-                                    font-size:9px;
-                                    color:#666;
-                                "
-                            >
-
-                                {{ max(1, (int) ($rentalDays ?? 1)) }}
-                                {{ ($rentalDays ?? 0) === 1 ? 'hari' : 'hari' }}
-                                rental
-
-                            </div>
-
-                        @endif
 
 
                     @else
@@ -1289,23 +1229,8 @@
                         </table>
 
 
-                        @if($isRental)
+                        
 
-                            <div
-                                style="
-                                    margin-top:3px;
-                                    text-align:right;
-                                    font-size:9px;
-                                    color:#666;
-                                    font-style:italic;
-                                "
-                            >
-
-                                / hari
-
-                            </div>
-
-                        @endif
 
 
                     @endif

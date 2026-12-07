@@ -731,39 +731,24 @@
     |--------------------------------------------------------------------------
     */
 
-    $partyTwoName =
-        $order->full_name
-        ??
-        optional(
-            $order->user
-        )->name
-        ??
-        '';
+    // Normalize text entered into order fields before it appears in the MoU.
+    $cleanMouText = function ($value): string {
+        $text = trim((string) ($value ?? ''));
+        $text = preg_replace('/[ \\t\\x{00A0}]{2,}/u', ' ', $text) ?? $text;
+        return preg_replace('/\\h+([,.;:!?])/u', '$1', $text) ?? $text;
+    };
 
-    $partyTwoPosition =
-        $order->position
-        ??
-        '';
+    $partyTwoName = $cleanMouText($order->full_name ?? optional($order->user)->name ?? '');
 
-    $partyTwoOrganization =
-        $order->organization
-        ??
-        '';
+    $partyTwoPosition = $cleanMouText($order->position ?? '');
 
-    $partyTwoAddress =
-        $order->address
-        ??
-        '';
+    $partyTwoOrganization = $cleanMouText($order->organization ?? '');
 
-    $partyTwoPhone =
-        $order->phone_number
-        ??
-        '';
+    $partyTwoAddress = $cleanMouText($order->address ?? '');
 
-    $eventName =
-        $order->proker_name
-        ??
-        '';
+    $partyTwoPhone = $cleanMouText($order->phone_number ?? '');
+
+    $eventName = $cleanMouText($order->proker_name ?? '');
 
 
     /*
@@ -2022,10 +2007,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                             );
 
 
-                        $itemName =
-                            $detail->item->name
-                            ??
-                            '';
+                        $itemName = $cleanMouText($detail->item->name ?? '');
 
 
                         $baseUnitPrice =
@@ -2181,17 +2163,6 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                                 {{ max(1, (int) ($rentalDays ?? 1)) }}
 
                             </strong>
-
-                            <br>
-
-                            <span
-                                style="
-                                    font-size:7.5pt;
-                                    color:#555555;
-                                "
-                            >
-                                hari
-                            </span>
 
                         </td>
 

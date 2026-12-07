@@ -113,6 +113,22 @@
         .payment-list { margin: 0; padding-left: 11mm; list-style-type: disc; }
         .payment-list li { margin: 0; padding-left: 1mm; line-height: 1.5; }
         .keep-together { page-break-inside: avoid; }
+    
+
+/* Keep the Address label, colon, and formatted address in the same table row. */
+        .party-table .party-label,
+        .party-table .party-colon {
+            white-space: nowrap;
+            vertical-align: top !important;
+        }
+
+        .party-table .party-value {
+            vertical-align: top !important;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
     </style>
 </head>
 <body>

@@ -143,6 +143,22 @@
             white-space: nowrap;
         }
 
+    
+
+/* Keep Address : and the formatted Citraland address on one table row. */
+        .address-field-label,
+        .address-field-colon {
+            white-space: nowrap;
+            vertical-align: top !important;
+        }
+
+        .address-field-value {
+            vertical-align: top !important;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
     </style>
 
 </head>
@@ -569,15 +585,13 @@
 
                 <tr>
 
-                    <td>
+                    <td class="address-field-label">
                         Address
                     </td>
-
-                    <td>
+<td class="address-field-colon">
                         :
                     </td>
-
-                    <td>
+<td class="address-field-value">
                         {{ \App\Support\DocumentAddressFormatter::format($order->address ?? '-') }}
                     </td>
 

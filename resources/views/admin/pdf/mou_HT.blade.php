@@ -599,7 +599,23 @@
         .mou-summary-amount { color: #222222 !important; }
         .mou-summary-tax .money-prefix,
         .mou-summary-tax .money-value { color: #222222 !important; }
-</style>
+
+
+/* Keep the Address label, colon, and formatted address in the same table row. */
+        .party-table .party-label,
+        .party-table .party-colon {
+            white-space: nowrap;
+            vertical-align: top !important;
+        }
+
+        .party-table .party-value {
+            vertical-align: top !important;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+    </style>
 
 </head>
 

@@ -16,6 +16,10 @@
 
     <style>
 
+        * {
+            font-family: "Times New Roman", Times, serif !important;
+        }
+
         body {
             font-family: "Times New Roman", Times, serif;
             font-size: 13px;
@@ -108,6 +112,35 @@
 
         .center {
             text-align: center;
+        }
+
+        .day-cell {
+            vertical-align: middle !important;
+        }
+
+        .summary-label {
+            text-align: left !important;
+            vertical-align: middle !important;
+            padding-left: 8px !important;
+        }
+
+        .summary-amount {
+            vertical-align: middle !important;
+        }
+
+        .amount-table {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .amount-table td:first-child {
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .amount-table td:last-child {
+            text-align: right;
+            white-space: nowrap;
         }
 
     </style>
@@ -681,7 +714,7 @@
                 No
             </th>
 
-            <th width="40%">
+            <th width="35%">
                 Description
             </th>
 
@@ -689,11 +722,15 @@
                 QTY
             </th>
 
-            <th width="24%">
+            <th width="21%">
                 Unit Price
             </th>
 
-            <th width="24%">
+            <th width="10%">
+                Hari
+            </th>
+
+            <th width="22%">
                 Sub Total
             </th>
 
@@ -991,6 +1028,10 @@
 
                         </td>
 
+                        <td class="center day-cell">-</td>
+
+
+
                         <td>
                             <table class="no-border-table">
                                 <tr>
@@ -1271,6 +1312,13 @@
 
                 </td>
 
+                <td class="center day-cell">
+                    @if($isRental)
+                        {{ max(1, (int) ($rentalDays ?? 1)) }}
+                    @else
+                        -
+                    @endif
+                </td>
 
 
                 <!-- ================================================= -->
@@ -1279,41 +1327,7 @@
 
                 <td>
 
-
-                    @if($isRental && !$isFree)
-
-                        <div
-                            style="
-                                font-size:9px;
-                                color:#666;
-                                margin-bottom:3px;
-                                text-align:right;
-                            "
-                        >
-
-                            {{
-                                number_format(
-                                    $grossUpDisplay($displayUnitPrice),
-                                    0,
-                                    ',',
-                                    '.'
-                                )
-                            }}
-
-                            ×
-
-                            {{ max(1, (int) ($rentalDays ?? 1)) }}
-
-                            ×
-
-                            {{ $quantity }}
-
-                        </div>
-
-                    @endif
-
-
-                    <table class="no-border-table">
+<table class="no-border-table">
 
                         <tr>
 
@@ -1369,33 +1383,45 @@
                 </span>
             </td>
 
-            <td class="right">Subtotal</td>
+            <td colspan="2" class="summary-label">Subtotal</td>
 
-            <td>
-                Rp
-                {{ number_format($grossUpDisplay($itemSubtotal), 0, ',', '.') }},-
+            <td class="summary-amount">
+                <table class="no-border-table amount-table">
+                    <tr>
+                        <td width="20%">Rp</td>
+                        <td width="80%" class="right">{{ number_format($grossUpDisplay($itemSubtotal), 0, ',', '.') }},-</td>
+                    </tr>
+                </table>
             </td>
         </tr>
 
         @if($htFee > 0)
             <tr>
-                <td class="right">HT Fee</td>
-                <td>
-                    Rp
-                    {{ number_format($grossUpDisplay($htFee), 0, ',', '.') }},-
+                <td colspan="2" class="summary-label">HT Fee</td>
+                <td class="summary-amount">
+                    <table class="no-border-table amount-table">
+                        <tr>
+                            <td width="20%">Rp</td>
+                            <td width="80%" class="right">{{ number_format($grossUpDisplay($htFee), 0, ',', '.') }},-</td>
+                        </tr>
+                    </table>
                 </td>
             </tr>
         @endif
 
         @if($order->order_type === 'Handy Talkie')
             <tr>
-                <td class="right">Transport HT</td>
-                <td>
+                <td colspan="2" class="summary-label">Transport HT</td>
+                <td class="summary-amount">
                     @if($transportFee > 0)
-                        Rp
-                        {{ number_format($grossUpDisplay($transportFee), 0, ',', '.') }},-
+                        <table class="no-border-table amount-table">
+                            <tr>
+                                <td width="20%">Rp</td>
+                                <td width="80%" class="right">{{ number_format($grossUpDisplay($transportFee), 0, ',', '.') }},-</td>
+                            </tr>
+                        </table>
                     @else
-                        GRATIS
+                        <div class="right">GRATIS</div>
                     @endif
                 </td>
             </tr>
@@ -1403,7 +1429,7 @@
 
         @if((int) $order->tax_amount > 0)
             <tr>
-                <td class="right">
+                <td colspan="2" class="summary-label">
                     <strong>Tax</strong>
                     <br>
                     PPh 23 ({{ (int) (100 * \App\Models\Order::TAX_RATE) }}%) - Gross Up
@@ -1423,13 +1449,17 @@
         @endif
 
         <tr>
-            <td class="bg-red" style="font-weight:bold;text-align:right;">
+            <td colspan="2" class="bg-red summary-label" style="font-weight:bold;">
                 Total
             </td>
 
-            <td class="bg-red" style="font-weight:bold;">
-                Rp
-                {{ number_format($total, 0, ',', '.') }},-
+            <td class="bg-red summary-amount" style="font-weight:bold;">
+                <table class="no-border-table amount-table">
+                    <tr>
+                        <td width="20%">Rp</td>
+                        <td width="80%" class="right">{{ number_format($total, 0, ',', '.') }},-</td>
+                    </tr>
+                </table>
             </td>
         </tr>
 

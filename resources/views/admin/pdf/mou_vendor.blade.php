@@ -123,7 +123,7 @@
     $partyTwoName = $order->full_name ?? optional($order->user)->name ?? '';
     $partyTwoPosition = $order->position ?? '';
     $partyTwoOrganization = $order->organization ?? '';
-    $partyTwoAddress = $order->address ?? '';
+    $partyTwoAddress = \App\Support\DocumentAddressFormatter::format($order->address ?? '');
     $partyTwoPhone = $order->phone_number ?? '';
     $eventName = $order->proker_name ?? '';
 

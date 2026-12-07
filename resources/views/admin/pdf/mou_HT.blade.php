@@ -642,7 +642,7 @@
 
     $partyTwoOrganization = $order->organization ?? '';
 
-    $partyTwoAddress = $order->address ?? '';
+    $partyTwoAddress = \App\Support\DocumentAddressFormatter::format($order->address ?? '');
 
     $partyTwoPhone = $order->phone_number ?? '';
 

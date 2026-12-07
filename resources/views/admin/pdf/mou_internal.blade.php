@@ -744,7 +744,7 @@
 
     $partyTwoOrganization = $cleanMouText($order->organization ?? '');
 
-    $partyTwoAddress = $cleanMouText($order->address ?? '');
+    $partyTwoAddress = \App\Support\DocumentAddressFormatter::format($cleanMouText($order->address ?? ''));
 
     $partyTwoPhone = $cleanMouText($order->phone_number ?? '');
 

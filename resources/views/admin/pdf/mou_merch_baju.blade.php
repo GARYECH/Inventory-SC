@@ -766,9 +766,9 @@
         '';
 
     $partyTwoAddress =
-        $order->address
+        \App\Support\DocumentAddressFormatter::format($order->address
         ??
-        '';
+        '');
 
     $partyTwoPhone =
         $order->phone_number

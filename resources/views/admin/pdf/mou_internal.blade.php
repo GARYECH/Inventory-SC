@@ -430,7 +430,7 @@
         .items-table td {
             border: 1px solid #000000;
 
-            padding: 2mm 1.2mm;
+            padding: 1mm 1.2mm;
 
             vertical-align: middle;
 
@@ -453,7 +453,7 @@
         .items-table td {
             font-size: 9.2pt;
 
-            line-height: 1.35;
+            line-height: 1.2;
         }
 
         .col-no {
@@ -676,6 +676,24 @@
         .mou-summary-amount { color: #222222 !important; }
         .mou-summary-tax .money-prefix,
         .mou-summary-tax .money-value { color: #222222 !important; }
+
+        /* Keep the summary together and prevent a repeated item-table header on an orphan page. */
+        .mou-summary-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin-top: 0;
+            page-break-inside: avoid !important;
+        }
+        .mou-summary-table tr,
+        .mou-summary-table td {
+            page-break-inside: avoid !important;
+        }
+        .mou-summary-table td {
+            border: 1px solid #000000 !important;
+            padding: 1.2mm !important;
+            vertical-align: middle;
+        }
 
 
 /* Keep the Address label, colon, and formatted address in the same table row. */
@@ -1977,7 +1995,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                 </th>
 
                 <th class="col-price">
-                    Harga / Hari
+                    Harga Sewa
                 </th>
 
                 <th class="col-days">
@@ -2240,7 +2258,23 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
 
 
 
-            <tr class="mou-summary-subtotal">
+            
+        </tbody>
+
+    </table>
+
+    <table class="mou-summary-table">
+        <colgroup>
+            <col style="width:6%;">
+            <col style="width:31%;">
+            <col style="width:9%;">
+            <col style="width:8%;">
+            <col style="width:17%;">
+            <col style="width:10%;">
+            <col style="width:19%;">
+        </colgroup>
+        <tbody>
+<tr class="mou-summary-subtotal">
 
     <td colspan="3" rowspan="{{ $mouTaxAmount > 0 ? 3 : 2 }}" class="mou-amount-in-words">
         <strong>Jumlah Terbilang:</strong><br>
@@ -2337,9 +2371,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                 </td>
 
             </tr>
-
         </tbody>
-
     </table>
 
 </div>

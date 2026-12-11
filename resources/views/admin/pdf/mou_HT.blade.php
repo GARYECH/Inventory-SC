@@ -1714,7 +1714,7 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                 </th>
 
                 <th class="col-price">
-                    Harga / Hari
+                    Harga Sewa
                 </th>
 
                 <th class="col-days">
@@ -1822,20 +1822,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
 
                                 <br>
 
-
-                                <span
-                                    style="
-                                        font-style:normal;
-                                        font-size:8pt;
-                                        color:#555555;
-                                    "
-                                >
-
-                                    Harga dihitung berdasarkan
-                                    hari rental.
-
-                                </span>
-
                             </div>
 
                         </td>
@@ -1901,11 +1887,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
 
                                 </table>
 
-
-                                <div class="price-note">
-                                    / hari
-                                </div>
-
                             @endif
 
                         </td>
@@ -1920,17 +1901,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                                 {{ max(1, (int) ($rentalDays ?? 1)) }}
                             </strong>
 
-                            <br>
-
-                            <span
-                                style="
-                                    font-size:7.5pt;
-                                    color:#555555;
-                                "
-                            >
-                                hari
-                            </span>
-
                         </td>
 
 
@@ -1938,42 +1908,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                         <!-- SUBTOTAL -->
 
                         <td class="col-subtotal">
-
-
-                            @if(!$isFree)
-
-                                <div class="formula">
-
-                                    Rp
-                                    {{
-                                        number_format(
-                                            $unitPrice,
-                                            0,
-                                            ',',
-                                            '.'
-                                        )
-                                    }}
-
-                                    ×
-
-                                    {{ max(1, (int) ($rentalDays ?? 1)) }}
-
-                                    ×
-
-                                    {{ $quantity }}
-
-                                </div>
-
-                            @else
-
-                                <div
-                                    class="formula"
-                                    style="color:#a00000;"
-                                >
-                                    FREE (SC)
-                                </div>
-
-                            @endif
 
 
                             <table class="money-table">
@@ -2126,7 +2060,7 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                 </th>
 
                 <th class="col-price">
-                    Harga / Hari
+                    Harga Sewa
                 </th>
 
                 <th class="col-days">
@@ -2297,11 +2231,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
 
                             </table>
 
-
-                            <div class="price-note">
-                                / hari
-                            </div>
-
                         @endif
 
                     </td>
@@ -2316,17 +2245,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                             {{ max(1, (int) ($rentalDays ?? 1)) }}
                         </strong>
 
-                        <br>
-
-                        <span
-                            style="
-                                font-size:7.5pt;
-                                color:#555555;
-                            "
-                        >
-                            hari
-                        </span>
-
                     </td>
 
 
@@ -2334,42 +2252,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                     <!-- SUBTOTAL -->
 
                     <td class="col-subtotal">
-
-
-                        @if(!$isFree)
-
-                            <div class="formula">
-
-                                Rp
-                                {{
-                                    number_format(
-                                        $unitPrice,
-                                        0,
-                                        ',',
-                                        '.'
-                                    )
-                                }}
-
-                                ×
-
-                                {{ max(1, (int) ($rentalDays ?? 1)) }}
-
-                                ×
-
-                                {{ $quantity }}
-
-                            </div>
-
-                        @else
-
-                            <div
-                                class="formula"
-                                style="color:#a00000;"
-                            >
-                                FREE (SC)
-                            </div>
-
-                        @endif
 
 
                         <table class="money-table">

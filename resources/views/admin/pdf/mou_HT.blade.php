@@ -1781,6 +1781,8 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                             $transactionDetail ===
                                 'HT UV-5R';
 
+                    $unitPrice = $isFree ? 0 : $unitPrice;
+
                     @endphp
 
 
@@ -1857,19 +1859,7 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                         <td class="col-price">
 
 
-                            @if($isFree)
-
-                                <div class="free-label">
-                                    FREE (SC)
-                                </div>
-
-                                <div class="free-note">
-                                    Student Council
-                                </div>
-
-                            @else
-
-                                <table class="money-table">
+                            <table class="money-table">
 
                                     <tr>
 
@@ -1886,8 +1876,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                                     </tr>
 
                                 </table>
-
-                            @endif
 
                         </td>
 
@@ -2039,7 +2027,9 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
 
     <table class="items-table">
 
-        <thead>
+        @if($pageThreeItems->isNotEmpty())
+
+<thead>
 
             <tr>
 
@@ -2074,6 +2064,8 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
             </tr>
 
         </thead>
+
+@endif
 
 
 
@@ -2123,6 +2115,8 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                         &&
                         $transactionDetail ===
                             'HT UV-5R';
+
+                    $unitPrice = $isFree ? 0 : $unitPrice;
 
 
                     $rowNumber =
@@ -2201,19 +2195,7 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                     <td class="col-price">
 
 
-                        @if($isFree)
-
-                            <div class="free-label">
-                                FREE (SC)
-                            </div>
-
-                            <div class="free-note">
-                                Student Council
-                            </div>
-
-                        @else
-
-                            <table class="money-table">
+                        <table class="money-table">
 
                                 <tr>
 
@@ -2230,8 +2212,6 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                                 </tr>
 
                             </table>
-
-                        @endif
 
                     </td>
 
@@ -2425,16 +2405,12 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                             </table>
 
                         @else
-
-                            <div
-                                style="
-                                    text-align:right;
-                                    font-weight:bold;
-                                "
-                            >
-                                GRATIS
-                            </div>
-
+                            <table class="money-table">
+                                <tr>
+                                    <td class="money-prefix">Rp</td>
+                                    <td class="money-value">{{ $money($transportFee) }}</td>
+                                </tr>
+                            </table>
                         @endif
 
                     </td>
@@ -2522,7 +2498,7 @@ $mouGrandTotal = max(0, (int) $htTotal - (int) $mouTaxAmount);
                     "
                 >
 
-                    <strong>Total Netto</strong>
+                    <strong>Total</strong>
 
                 </td>
 

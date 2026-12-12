@@ -2220,7 +2220,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                     style="height:12mm;"
                 >
 
-                    <strong>Total Netto</strong>
+                    <strong>Total</strong>
 
                 </td>
 

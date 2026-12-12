@@ -689,7 +689,7 @@
         .mou-summary-table td {
             page-break-inside: avoid !important;
         }
-        .mou-summary-table td {
+        .mou-summary-table > tbody > tr > td {
             border: 1px solid #000000 !important;
             padding: 1.2mm !important;
             vertical-align: middle;
@@ -2146,19 +2146,7 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
 
                         <td class="col-price">
 
-                            @if($isFree)
-
-                                <div class="free-label">
-                                    FREE (SC)
-                                </div>
-
-                                <div class="free-note">
-                                    Student Council
-                                </div>
-
-                            @else
-
-                                <table class="money-table">
+                            <table class="money-table">
 
                                     <tr>
 
@@ -2179,11 +2167,6 @@ $mouGrandTotal = max(0, (int) $grandTotal - (int) $mouTaxAmount);
                                     </tr>
 
                                 </table>
-
-
-                                
-
-                            @endif
 
                         </td>
 

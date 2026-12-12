@@ -912,6 +912,10 @@
                         $sizeAdditionalPrice;
                 }
 
+                if ($isFree) {
+                    $displayUnitPrice = 0;
+                }
+
 
             @endphp
 
@@ -1191,30 +1195,7 @@
                 <td>
 
 
-                    @if($isFree)
-
-                        <div
-                            style="
-                                text-align:center;
-                                color:#a00000;
-                                font-weight:bold;
-                                font-size:11px;
-                            "
-                        >
-
-                            FREE (SC)
-
-                        </div>
-
-
-                        
-
-
-
-                    @else
-
-
-                        <table class="no-border-table">
+                    <table class="no-border-table">
 
                             <tr>
 
@@ -1241,13 +1222,6 @@
                             </tr>
 
                         </table>
-
-
-                        
-
-
-
-                    @endif
 
                 </td>
 
@@ -1360,7 +1334,12 @@
                             </tr>
                         </table>
                     @else
-                        <div class="right">GRATIS</div>
+                        <table class="no-border-table amount-table">
+                            <tr>
+                                <td width="20%">Rp</td>
+                                <td width="80%" class="right">{{ number_format($grossUpDisplay($transportFee), 0, ',', '.') }},-</td>
+                            </tr>
+                        </table>
                     @endif
                 </td>
             </tr>
